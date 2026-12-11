@@ -66,3 +66,16 @@ jobs:
         with:
           name: react-build
           path: ./dist
+
+    deployment-job:
+    needs: [lint-job, test-job, build-job]
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: "Install Vercel CLI"
+        run : npm install --global vercel
+
+      - name: "Deploy to Vercel"
+        run: vercel --prod --token ${{ secrets.VERCELTOKEN }} 
+

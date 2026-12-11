@@ -26,3 +26,10 @@ jobs:
 
             - name: make react build 
               run: npm run build
+
+            - name: upload artifacts
+              uses: actions/upload-artifact@v3
+              with:
+                name: react-build
+                path: ./dist
+                

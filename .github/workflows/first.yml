@@ -21,5 +21,8 @@ jobs:
             - name : run ESLint
               run: npm run lint
 
+            - name: Run Test Cases
+              run: npm run test
+
             - name: make react build 
               run: npm run build

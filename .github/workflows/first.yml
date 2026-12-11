@@ -15,11 +15,11 @@ jobs:
                 node-version: 24
                 cache: npm
 
-            - name : run ESLint
-              run: npm run lint
-              
             - name: install dependency
               run: npm ci
+
+            - name : run ESLint
+              run: npm run lint
 
             - name: make react build 
               run: npm run build
